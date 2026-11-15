@@ -120,7 +120,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                         </ol>
                     </nav>
 
-                    <div className="md:col-span-5">
+                    <div className="flex items-center md:col-span-5">
                         {product.mainImageUrl && (
                             <img
                                 src={product.mainImageUrl}
@@ -295,7 +295,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             {/* LISTADO DE DESCARGAS */}
             {product.downloads && product.downloads.length > 0 && (
-                <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-1 gap-8 p-8" id="features">
+                <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-1 gap-8 p-8" id="docs">
                     <h3 className="text-2xl font-extrabold uppercase">Documentación y Descargas</h3>
                     <ul className="space-y-3">
                         {product.downloads.map((item: any, idx: number) => (
