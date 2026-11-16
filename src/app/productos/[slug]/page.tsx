@@ -215,9 +215,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     p-8
                     flex justify-items-center-safe
                     grid-cols-1 md:grid-cols-1 gap-8
-
-                    "
-                >
+                    ">
                     {product.descriptionBlocks && product.descriptionBlocks.length > 0 && (
                         <a href="#features" className="text-blue-900">Características</a>
                     )}
@@ -233,13 +231,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             {/* CARACTERÍSTICAS DESTACADAS */}
             {product.descriptionBlocks && product.descriptionBlocks.length > 0 && (
-                <section className="mt-12 max-w-6xl
+                <section className="mt-8 p-8 pb-0 max-w-6xl
                     mx-auto grid
-                    grid-cols-1 md:grid-cols-1 gap-8 p-8" id="features">
-                    <h3 className="text-2xl font-extrabold mb-4 uppercase">Características destacadas</h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-12">
+                    grid-cols-1 md:grid-cols-1 gap-8" id="features">
+                    <h3 className="text-2xl font-extrabold uppercase">Características destacadas</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                         {product.descriptionBlocks.map((block: any, index: number) => (
-                            <div key={index} className={"mb-8"}>
+                            <div key={index} className={""}>
                                 {block.iconUrl && (
                                     <img
                                         src={block.iconUrl}
@@ -257,45 +255,42 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </section>
             )}
 
-            <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-1 gap-8 p-8" id="features">
-                <h3 className="text-2xl font-extrabold uppercase">Especificaciones</h3>
-
-                {/* 3. Pintamos los grupos ya ordenados */}
-                {groupedFilters && Object.entries(groupedFilters).map(([groupName, options]: any) => (
-                    <div key={groupName} className="mb-4">
-                        {/* Título del grupo (Ej: "Aplicaciones" o "Tipo") */}
-                        <h4 className="font-semibold text-gray-900 uppercase text-sm tracking-wider mb-4">
-                            {groupName}
-                        </h4>
-
-                        {/* Opciones dentro de ese grupo */}
-                        <div className="max-w-6xl mx-auto
-                            font-bold text-lg
-                            flex justify-items-center-safe gap-12">
-                            {options.map((optionName: string, i: number) => (
-
-                                <p key={i} className="flex gap-4 font-bold text-sm text-black
-
-                                      p-3 bg-blue-900 rounded-lg
-                                      border-blue-900
-                                      text-white"
-                                        >
-                                    {optionName}
-                                </p>
-
-                            ))}
+            {groupedFilters && Object.entries(groupedFilters) && (
+                <section className="mt-8 p-8 pb-0 max-w-6xl
+                    mx-auto grid
+                    grid-cols-1 md:grid-cols-1 gap-8">
+                    <h3 className="text-2xl font-extrabold uppercase">Especificaciones</h3>
+                    {/* 3. Pintamos los grupos ya ordenados */}
+                    {groupedFilters && Object.entries(groupedFilters).map(([groupName, options]: any) => (
+                        <div key={groupName}>
+                            {/* Título del grupo (Ej: "Aplicaciones" o "Tipo") */}
+                            <h4 className="font-semibold text-gray-900 uppercase text-sm tracking-wider mb-4">
+                                {groupName}
+                            </h4>
+                            {/* Opciones dentro de ese grupo */}
+                            <div className="max-w-6xl mx-auto
+                                font-bold text-lg
+                                flex justify-items-center-safe gap-12">
+                                {options.map((optionName: string, i: number) => (
+                                    <p key={i} className="flex gap-4 font-bold text-sm text-black
+                                          p-3 bg-blue-900 rounded-lg
+                                          border-blue-900
+                                          text-white
+                                          ">
+                                        {optionName}
+                                    </p>
+                                ))}
+                            </div>
                         </div>
-                    </div>
-                ))}
-
-                {/* !groupedFilters && (
-                    <p className="text-sm text-gray-500">No hay especificaciones marcadas.</p>
-                ) */}
-            </section>
+                    ))}
+                </section>
+            )}
 
             {/* LISTADO DE DESCARGAS */}
             {product.downloads && product.downloads.length > 0 && (
-                <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-1 gap-8 p-8" id="docs">
+                <section className="mt-8 p-8 pb-0 max-w-6xl
+                    mx-auto grid
+                    grid-cols-1 md:grid-cols-1 gap-8" id="docs">
                     <h3 className="text-2xl font-extrabold uppercase">Documentación y Descargas</h3>
                     <ul className="space-y-3">
                         {product.downloads.map((item: any, idx: number) => (
@@ -305,7 +300,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                                         href={item.fileUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 p-3 bg-gray-50 border rounded-lg text-blue-600 hover:bg-blue-50 transition-colors font-medium w-full"
+                                        className="inline-flex
+                                        border
+                                        p-2 rounded-lg
+                                        items-center
+                                        font-medium text-blue-600 text-center
+                                        bg-gray-50
+                                        hover:shadow-md transition-shadow
+                                        hover:bg-blue-50 transition-colors
+                                        w-full
+                                        "
                                     >
                                         📄 {item.title || 'Descargar documento'}
                                     </a>
@@ -318,11 +322,20 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             {/* PRODUCTOS RELACIONADOS */}
             {product.relatedProducts && product.relatedProducts.length > 0 && (
-                <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-1 gap-8 p-8" id="docs">
+                <section className="mt-8 p-8 pb-0 max-w-6xl
+                    mx-auto grid
+                    grid-cols-1 md:grid-cols-1 gap-8" id="related">
                     <h3 className="text-2xl font-extrabold uppercase">Productos Relacionados</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
                         {product.relatedProducts.map((rel: any) => (
-                            <div key={rel._id} className="border p-4 rounded-lg text-center hover:shadow-md transition-shadow bg-white">
+                            <div key={rel._id} className="
+                            p-4 rounded-lg
+                            items-center
+                            font-medium text-center
+                            bg-gray-100 text-blue-600
+                            hover:shadow-md transition-shadow
+                            hover:bg-blue-50 transition-colors
+                            w-full">
                                 <Link href={`/productos/${rel.slug}`} className="no-underline">
                                     {rel.imageUrl ? (
                                         <img src={rel.imageUrl} alt={rel.title} className="w-full h-36 object-contain mb-3" />

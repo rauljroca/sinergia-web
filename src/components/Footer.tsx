@@ -133,7 +133,7 @@ export default function Footer() {
         <footer className="w-full font-sans mt-16">
             {/* 1. CABECERA BLANCA CON TÍTULO "CONTACTO" */}
             <div className="bg-white pt-10 pb-36 px-4">
-                <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-24">
+                <h2 className="text-3xl md:text-4xl font-extrabold text-center text-gray-900 mb-24">
                     Contacto
                 </h2>
             </div>
