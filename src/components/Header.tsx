@@ -53,7 +53,7 @@ export default function Header() {
                     {/* Columna 1: Menú de Navegación (Izquierda) */}
                     <nav className={`${styles.nav} ${isMobileMenuOpen ? styles.navOpen : ''}`}>
                         <Link href="/nosotros" className={styles.navLink}>Nosotros</Link>
-                        <Link href="/" className={styles.navLink}>Productos</Link>
+                        <Link href="/productos" className={styles.navLink}>Productos</Link>
                         <Link href="/servicios" className={styles.navLink}>Servicios</Link>
                         <Link href="/aplicaciones" className={styles.navLink}>Aplicaciones</Link>
                         <Link href="/noticias" className={styles.navLink}>Noticias</Link>
